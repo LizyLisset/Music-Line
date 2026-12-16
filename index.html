@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="theme-color" content="#4e2a00">
+    <title>Music Line · Inicio</title>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="inicio_music_line.css">
+    <link rel="stylesheet" href="site-header.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=library_music,piano,instant_mix,home" />
+</head>
+<body>
+    <header class="site-header">
+    <a class="site-brand" href="index.html">
+        <img class="site-logo" src="music_line.png" alt="Music Line">
+        <span>Music Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">
+        <span class="material-symbols-outlined">home</span>
+        Inicio</a>
+        <a href="lista_de_canciones.html">
+        <span class="material-symbols-outlined">library_music</span>
+        Canciones</a>
+        <a href="instrumentos.html">
+        <span class="material-symbols-outlined">piano</span>
+        Instrumentos</a>
+        <a href="Metronomo.html">
+        <span class="material-symbols-outlined">instant_mix</span>
+        Metrónomo</a>
+    </nav>
+    </header>
+
+    <main class="home-main">
+    <section class="home-hero" aria-labelledby="titulo-inicio">
+        <div class="hero-copy">
+        <p class="eyebrow">Escucha · Aprende · Practica</p>
+        <h1 id="titulo-inicio">Tu siguiente canción empieza aquí.</h1>
+        <p class="hero-description">Explora canciones, sigue sus partituras mientras suenan y practica a tu propio ritmo.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="lista_de_canciones.html">Explorar canciones</a>
+        </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+        <span class="music-note note-one">♪</span>
+        <span class="music-note note-two">♫</span>
+        <span class="music-note note-three">♬</span>
+        <div class="hero-disc"><span>ML</span></div>
+        </div>
+    </section>
+
+    <section class="home-explore" aria-labelledby="explora-titulo">
+        <div class="section-heading">
+        <p class="eyebrow">Encuentra tu forma de tocar</p>
+        <h2 id="explora-titulo">¿Qué quieres hacer hoy?</h2>
+        </div>
+        <div class="home-cards">
+        <article class="home-card">
+            <span class="card-symbol" aria-hidden="true">♫</span>
+            <h3>Seguir una canción</h3>
+            <p>Elige entre 22 canciones y acompaña la grabación con la letra sincronizada y la partitura visual de cada instrumento disponible.</p>
+            <a href="lista_de_canciones.html"
+            class="boton_cancion"> Ver canciones</a>
+        </article>
+        <article class="home-card">
+            <span class="card-symbol" aria-hidden="true">♬</span>
+            <h3>Conocer instrumentos</h3>
+            <p>Compara tipos de guitarra, piano, batería, violín y bajo, y encuentra recursos para empezar a  explorarlos.</p>
+            <a href="instrumentos.html" class="boton_cancion">Explorar instrumentos</a>
+        </article>
+        <article class="home-card">
+            <span class="card-symbol" aria-hidden="true">◷</span>
+            <h3>Practicar el pulso</h3>
+            <p>Ajusta el tempo, el compás y la subdivisión para preparar una sesión de práctica clara y constante.</p>
+            <a href="Metronomo.html"
+            class="boton_cancion">Usar el metrónomo</a>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

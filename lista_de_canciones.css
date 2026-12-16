@@ -1,0 +1,104 @@
+body {
+    background: #e6e6e6;
+    margin: 0;
+}
+
+h1 {
+    font-family: Montserrat, "Trebuchet MS";
+    font-size: 50px;
+}
+
+.catalogo-main {
+    padding: 15px;
+}
+
+.cancion {
+    background-color: #7e6045;
+    padding: 10px;
+    width: 400px;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+.titulos {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 240px;
+}
+
+.nombre_cancion {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nombre_cancion h2 {
+    margin: 0;
+}
+
+.nombre_cancion p {
+    font-family: Questrial, Montserrat, Verdana;
+    font-size: 16px;
+    margin: 0;
+}
+
+.album {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h2 {
+    font-family: Questrial, Montserrat, Verdana;
+    font-weight: 600;
+    font-size: 27px;
+}
+
+h3 {
+    font-family: Questrial, Montserrat, Verdana;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.cancion img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.boton_cancion {
+    display: inline-block;
+    align-self: flex-start;
+
+    background-color: #241a15;
+    color: #e6e6e6;
+
+    font-family: Questrial, Montserrat, Verdana;
+    font-size: 16px;
+    font-weight: 600;
+
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.boton_cancion:hover {
+    background-color: #a67c52;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #1a1a1a;
+}
+
+.lista_canciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}

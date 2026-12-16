@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro e Inicio de Sesión</title>
+    <!-- 📌 Enlazamos el archivo de estilos -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="contenedor-principal" id="contenedor">
+        <!--Crear Cuenta-->
+        <h2>Crear Cuenta</h2>
+        <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+        <input type="email" id="correo" placeholder="Ingresa tu correo">
+        <input type="password" id="contraseña" placeholder="Ingresa tu contraseña">
+        <button onclick="crearCuenta()">Crear Cuenta</button>
+
+        <!-- Línea separadora -->
+        <div class="separador"></div>
+
+        <!--Iniciar Sesión-->
+        <h2>Iniciar Sesión</h2>
+        <input type="email" id="correoIngreso" placeholder="Ingresa tu correo">
+        <input type="password" id="contraseñaIngreso" placeholder="Ingresa tu contraseña">
+        <button onclick="iniciarSesion()">Iniciar Sesión</button>
+    </div>
+
+    <!-- ✅ Página de bienvenida (aparece después de iniciar sesión) -->
+    <div class="pagina-bienvenida" id="bienvenida">
+        <h1>✅ ¡Bienvenido!</h1>
+        <p>Has ingresado correctamente 😊</p>
+        <button onclick="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+
+    <script>
+        // Guardamos los usuarios en la memoria del navegador
+        let usuarios = [];
+
+        // Función para crear cuenta
+        function crearCuenta(){
+            const nombre = document.getElementById("nombre").value;
+            const correo = document.getElementById("correo").value;
+            const pass = document.getElementById("contraseña").value;
+
+            if(nombre === "" || correo === "" || pass === ""){
+                alert("⚠️ Llena todos los campos");
+                return;
+            }
+
+            // Verificar si el correo ya está registrado
+            const existe = usuarios.some(u => u.correo === correo);
+            if(existe){
+                alert("❌ Este correo ya tiene una cuenta");
+                return;
+            }
+
+            // Agregar nuevo usuario
+            usuarios.push({nombre, correo, pass});
+            alert("✅ Cuenta creada exitosamente");
+
+            // Limpiar los campos
+            document.getElementById("nombre").value = "";
+            document.getElementById("correo").value = "";
+            document.getElementById("contraseña").value = "";
+        }
+
+        // Función para iniciar sesión (con animación)
+        function iniciarSesion(){
+            const correoI = document.getElementById("correoIngreso").value;
+            const passI = document.getElementById("contraseñaIngreso").value;
+
+            const usuarioEncontrado = usuarios.find(u => u.correo === correoI && u.pass === passI);
+
+            if(usuarioEncontrado){
+                // Animación de salida del formulario
+                document.getElementById("contenedor").classList.add("animacion-salida");
+
+                setTimeout(()=>{
+                    window.location.href = "inicio_music_line.html";
+                },1200);
+            }
+            else{
+                alert("❌ Correo o contraseña incorrectos");
+            }
+        }
+
+        // Función para cerrar sesión
+        function cerrarSesion(){
+            document.getElementById("bienvenida").style.display = "none";
+            document.getElementById("contenedor").style.display = "block";
+            document.getElementById("contenedor").classList.remove("animacion-salida");
+        }
+    </script>
+</body>
+</html>

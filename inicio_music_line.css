@@ -1,0 +1,285 @@
+:root {
+  color-scheme: light;
+  --cafe-oscuro: #4e2a00;
+  --cafe-medio: #7e6045;
+  --cafe-claro: #d6b48c;
+  --crema: #f7f1e8;
+  --tinta: #2d2118;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--tinta);
+  background: var(--crema);
+  font-family: Questrial, Montserrat, Verdana, sans-serif;
+}
+
+.home-main {
+  width: min(1160px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 38px 0 64px;
+}
+
+.home-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.7fr);
+  align-items: center;
+  min-height: 365px;
+  padding: clamp(28px, 6vw, 64px);
+  overflow: hidden;
+  border-radius: 28px;
+  color: #fff7ed;
+  background: linear-gradient(125deg, #4e2a00, #795332 72%, #9b754e);
+  box-shadow: 0 18px 42px #4e2a0026;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #b98754;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.home-hero .eyebrow {
+  color: #f1c995;
+}
+
+.home-hero h1 {
+  max-width: 600px;
+  margin: 0;
+  font-family: Montserrat, "Trebuchet MS", sans-serif;
+  font-size: clamp(2.35rem, 5.4vw, 4.4rem);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+
+.hero-description {
+  max-width: 520px;
+  margin: 20px 0 26px;
+  color: #f3e9dc;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  color: var(--cafe-oscuro);
+  background: #f1c995;
+}
+
+.button-primary:hover {
+  background: #ffddb0;
+}
+
+.button-secondary {
+  border-color: #ffffff70;
+  color: #fff7ed;
+  background: #ffffff10;
+}
+
+.button-secondary:hover {
+  background: #ffffff20;
+}
+
+.hero-art {
+  position: relative;
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+
+.hero-disc {
+  display: grid;
+  width: clamp(170px, 20vw, 245px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 12px solid #f1c995;
+  border-radius: 50%;
+  color: #f1c995;
+  background: repeating-radial-gradient(circle, #25170f 0 4px, #37251a 5px 7px);
+  box-shadow: 0 18px 35px #1c110f55;
+}
+
+.hero-disc span {
+  display: grid;
+  width: 70px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  color: #4e2a00;
+  background: #f1c995;
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+}
+
+.music-note {
+  position: absolute;
+  z-index: 1;
+  color: #f1c995;
+  font-family: Georgia, serif;
+  text-shadow: 0 5px 12px #1c110f66;
+}
+
+.note-one { top: 10%; left: 7%; font-size: 3rem; }
+.note-two { top: 18%; right: 8%; font-size: 4rem; }
+.note-three { right: 3%; bottom: 5%; font-size: 3.5rem; }
+
+.home-explore {
+  padding: 58px 0 12px;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--cafe-oscuro);
+  font-family: Montserrat, "Trebuchet MS", sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-card {
+  display: flex;
+  min-height: 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  border: 1px solid #4e2a0017;
+  border-radius: 18px;
+  background: #fffdf9;
+  box-shadow: 0 8px 20px #4e2a000c;
+}
+
+.card-symbol {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--cafe-oscuro);
+  background: #f1dfc8;
+  font-size: 1.6rem;
+}
+
+.home-card h3 {
+  margin: 19px 0 8px;
+  color: var(--cafe-oscuro);
+  font-family: Montserrat, "Trebuchet MS", sans-serif;
+  font-size: 1.15rem;
+}
+
+.home-card p {
+  margin: 0 0 18px;
+  color: #5c5148;
+  line-height: 1.55;
+}
+
+.home-card a {
+  margin-top: auto;
+  color: #754719;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    min-height: 180px;
+    margin-top: 20px;
+  }
+
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-main {
+    width: min(100% - 24px, 1160px);
+    padding-top: 16px;
+  }
+
+  .home-hero {
+    padding: 26px 20px;
+    border-radius: 20px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+.home-card .boton_cancion {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+
+    background-color: #4e2a00;
+    color: #fff7ed;
+
+    font-family: Questrial, Montserrat, Verdana;
+    font-size: 16px;
+    font-weight: 600;
+
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.home-card .boton_cancion:hover {
+    background-color: #80532f;
+    color: #fff7ed;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #1a1a1a40;
+}

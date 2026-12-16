@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Metrónomo</title>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="site-header.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=library_music,piano,instant_mix,home,music_note" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-brand" href="index.html">
+            <img class="site-logo" src="music_line.png" alt="Music Line">
+            <span>Music Line</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html">
+        <span class="material-symbols-outlined">home</span>
+        Inicio</a>
+        <a href="lista_de_canciones.html">
+        <span class="material-symbols-outlined">library_music</span>
+        Canciones</a>
+        <a href="instrumentos.html">
+        <span class="material-symbols-outlined">piano</span>
+        Instrumentos</a>
+        <a href="Metronomo.html" aria-current="page">
+    <span class="material-symbols-outlined">instant_mix</span>
+    Metrónomo
+</a>
+    </nav>
+    </header>
+    <main class="metronomo-main">
+    <div class="container">
+        <h1>🎵 Metrónomo :3</h1>
+        
+        <div class="bpm-display" id="bpmValue">120</div>
+        <div class="bpm-label">BPM — Beats por minuto</div>
+        
+        <div class="slider-container">
+            <input type="range" id="bpmSlider" min="20" max="400" value="120">
+        </div>
+
+        <div class="controls-row">
+            <div class="control-group">
+                <label>Compás</label>
+                <select id="beatsPerMeasure">
+                    <option value="2">2/4</option>
+                    <option value="3">3/4</option>
+                    <option value="4" selected>4/4</option>
+                    <option value="6">6/8</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Subdivisión</label>
+                <select id="subdivision">
+                    <option value="1" selected>• Sin subdivisión</option>
+                    <option value="2">🎵 Corcheas (÷2)</option>
+                    <option value="4">♬ Semicorcheas (÷4)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="beat-indicator" id="beatIndicator"></div>
+
+        <div class="buttons">
+            <button id="startBtn">▶ Iniciar</button>
+        </div>
+
+        <div class="legend">
+            <span class="dot-accent"></span> Primer tiempo &nbsp;
+            <span class="dot-beat"></span> Pulso &nbsp;
+            <span class="dot-sub"></span> Subdivisión
+        </div>
+    </div>
+</div>
+</main>
+    <script>
+        let audioContext;
+        let isRunning = false;
+        let subInterval = null;
+        let currentMainBeat = 0;
+        let currentSubBeat = 0;
+        
+        const bpmSlider = document.getElementById('bpmSlider');
+        const bpmValue = document.getElementById('bpmValue');
+        const beatIndicator = document.getElementById('beatIndicator');
+        const startBtn = document.getElementById('startBtn');
+        const beatsPerMeasureSelect = document.getElementById('beatsPerMeasure');
+        const subdivisionSelect = document.getElementById('subdivision');
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playClick(type) {
+            initAudio();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            let freq, vol;
+            switch(type) {
+                case 'accent': freq = 1000; vol = 0.45; break;
+                case 'beat': freq = 800; vol = 0.35; break;
+                case 'sub': freq = 550; vol = 0.18; break;
+            }
+            
+            oscillator.frequency.value = freq;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(vol, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.06);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.06);
+        }
+
+        function updateIndicator(type) {
+            beatIndicator.classList.remove('beat-1', 'beat-main', 'beat-sub');
+            if (type === 'accent') {
+                beatIndicator.classList.add('beat-1');
+            } else if (type === 'beat') {
+                beatIndicator.classList.add('beat-main');
+            } else {
+                beatIndicator.classList.add('beat-sub');
+            }
+            setTimeout(() => {
+                beatIndicator.classList.remove('beat-1', 'beat-main', 'beat-sub');
+            }, 70);
+        }
+
+        function handleSubBeat() {
+            const subdiv = parseInt(subdivisionSelect.value);
+            const beatsPerMeasure = parseInt(beatsPerMeasureSelect.value);
+            
+            currentSubBeat++;
+            if (currentSubBeat > subdiv) currentSubBeat = 1;
+            
+            if (currentSubBeat === 1) {
+                currentMainBeat++;
+                if (currentMainBeat > beatsPerMeasure) currentMainBeat = 1;
+                
+                if (currentMainBeat === 1) {
+                    playClick('accent');
+                    updateIndicator('accent');
+                } else {
+                    playClick('beat');
+                    updateIndicator('beat');
+                }
+            } else {
+                playClick('sub');
+                updateIndicator('sub');
+            }
+        }
+
+        function startMetronome() {
+            initAudio();
+            isRunning = true;
+            currentMainBeat = 0;
+            currentSubBeat = 1;
+            startBtn.textContent = '⏹ Detener';
+            startBtn.classList.add('running');
+            
+            const bpm = parseInt(bpmSlider.value);
+            const subdiv = parseInt(subdivisionSelect.value);
+            const totalIntervalMs = (60 / bpm) * 1000 / subdiv;
+            
+            handleSubBeat();
+            subInterval = setInterval(handleSubBeat, totalIntervalMs);
+        }
+
+        function stopMetronome() {
+            isRunning = false;
+            startBtn.textContent = '▶ Iniciar';
+            startBtn.classList.remove('running');
+            clearInterval(subInterval);
+            beatIndicator.classList.remove('beat-1', 'beat-main', 'beat-sub');
+            currentMainBeat = 0;
+            currentSubBeat = 0;
+        }
+
+        bpmSlider.addEventListener('input', () => {
+            bpmValue.textContent = bpmSlider.value;
+            if (isRunning) {
+                stopMetronome();
+                startMetronome();
+            }
+        });
+
+        subdivisionSelect.addEventListener('change', () => {
+            if (isRunning) {
+                stopMetronome();
+                startMetronome();
+            }
+        });
+
+        beatsPerMeasureSelect.addEventListener('change', () => {
+            if (isRunning) {
+                stopMetronome();
+                startMetronome();
+            }
+        });
+
+        startBtn.addEventListener('click', () => {
+            isRunning ? stopMetronome() : startMetronome();
+        });
+    </script>
+</body>
+</html>

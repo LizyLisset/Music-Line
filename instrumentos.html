@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <title>MUSIC-LINE : aprende a tocar</title>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="site-header.css">
+    <link rel="stylesheet" href="Estilo.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=library_music,piano,instant_mix,home" />
+</head>
+<body>
+    <header class="site-header">
+    <a class="site-brand" href="index.html">
+        <img class="site-logo" src="music_line.png" alt="Music Line">
+        <span>Music Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html">
+        <span class="material-symbols-outlined">home</span>
+        Inicio</a>
+        <a href="lista_de_canciones.html">
+        <span class="material-symbols-outlined">library_music</span>
+        Canciones</a>
+        <a href="instrumentos.html" aria-current="page">
+        <span class="material-symbols-outlined">piano</span>
+        Instrumentos</a>
+        <a href="Metronomo.html">
+        <span class="material-symbols-outlined">instant_mix</span>
+        Metrónomo</a>
+    </nav>
+    </header>
+    <div class="contenedor-principal">
+        <div class="cabecera">
+            <h1 align="center">Elige tu instrumento</h1>
+            <p align="center">Selecciona el instrumento que quieres aprender.</p>
+        </div>
+
+        <div class="grid-instrumentos">
+            <div class="tarjeta">
+                <img src="guitarra-principal.jpg" alt="Guitarra">
+                <h2>Guitarra</h2>
+            <button class="btn-seleccionar btn-guitarra" onclick="mostrarSubtipos('guitarra')">Seleccionar</button>
+            </div>
+            <div class="tarjeta">
+                <img src="piano-principal.jpg" alt="Piano">
+                <h2>Piano</h2>
+                <button class="btn-seleccionar btn-piano" onclick="mostrarSubtipos('piano')">Seleccionar</button>
+            </div>
+            <div class="tarjeta">
+                <img src="bateria-principal.jpg" alt="Batería">
+                <h2>Batería</h2>
+                <button class="btn-seleccionar btn-bateria" onclick="mostrarSubtipos('bateria')">Seleccionar</button>
+            </div>
+            <div class="tarjeta">
+                <img src="violin-principal.jpg" alt="Violín">
+                <h2>Violín</h2>
+                <button class="btn-seleccionar btn-violin" onclick="mostrarSubtipos('violin')">Seleccionar</button>
+            </div>
+            <div class="tarjeta">
+                <img src="bajo-principal.jpg" alt="Bajo">
+                <h2>Bajo</h2>
+                <button class="btn-seleccionar btn-bajo" onclick="mostrarSubtipos('bajo')">Seleccionar</button>
+            </div>
+        </div>
+
+        <div class="boton-regresar">
+    <button onclick="regresarInicio()">
+         Regresar al inicio
+    </button>
+</div>
+
+        <div id="panelSubtipos">
+            <h1 id="tituloSubtipo">Subtipos</h1>
+            <div id="gridSubtipos" class="grid-subtipos"></div>
+        </div>
+
+    </div>
+
+<script>
+const datosSubtipos = {
+    guitarra: {
+        titulo: "Subtipos de Guitarra",
+        lista: [
+            {nombre:"Guitarra Acústica", desc:"Sonido natural por resonancia", img:"guitarra-acustica.jpg", video:"https://www.youtube.com/watch?v=ENeSd1qYv9Q&list=PLRYhYjaYNiltoudRxjRg--8_NKMdTIqty"},
+            {nombre:"Guitarra Electroacústica", desc:"Acústica con salida para amplificar", img:"guitarra-electroacustica.jpg", video:"https://www.youtube.com/watch?v=eJGs9_kgRyg&t=3723s"},
+            {nombre:"Guitarra Eléctrica", desc:"Pastillas magnéticas para rock, pop, metal", img:"guitarra-electrica.jpg", video:"https://www.youtube.com/watch?v=8Vn7I-TFFZg&list=PLCc5Q_sXsaXGAdv8339MMlMRZDXgsO6FG"}
+        ]
+    },
+    piano: {
+        titulo: "Subtipos de Piano",
+        lista: [
+            {nombre:"Piano Acústico", desc:"Cuerdas y martillos, sonido clásico", img:"piano-acustico.jpg", video:"https://www.youtube.com/watch?v=kAALQ4JEY6c&list=PL92TYERZtnkSqZpcT8xlygi_FfpnecThS"},
+            {nombre:"Piano Digital / Eléctrico", desc:"Simulación de piano para practicar", img:"piano-digital.jpg", video:"https://www.youtube.com/watch?v=warNazXfAoc"},
+            {nombre:"Teclado Sintetizador", desc:"Crea sonidos personalizados", img:"teclado-sintetizador.jpg", video:"https://www.youtube.com/watch?v=KnuFhaEyVlQ"}
+        ]
+    },
+    bateria: {
+        titulo: "Subtipos de Batería",
+        lista: [
+            {nombre:"Batería Acústica", desc:"Set tradicional de sonido fuerte", img:"bateria-acustica.jpg", video:"https://www.youtube.com/watch?v=aLzICL_gPgA"},
+            {nombre:"Batería Electrónica", desc:"Práctica silenciosa con auriculares", img:"bateria-electronica.jpg", video:"https://www.youtube.com/watch?v=uR2EpFXn8D8&list=PLcp4SHNU_Pr4DX0SoB0CflU-ipxW8mKMy"},
+            {nombre:"Batería Híbrida", desc:"Mezcla acústica + sensores electrónicos", img:"bateria-hibrida.jpg", video:"https://www.youtube.com/watch?v=8BO0WTO7BxY&list=PLuTZXbjKO1Q6iCebyJ4oUByqHVZYg2MH5"}
+        ]
+    },
+    violin: {
+        titulo: "Subtipos de Violín",
+        lista: [
+            {nombre:"Violín Acústico", desc:"Violín clásico tradicional", img:"violin-acustico.jpg", video:"https://www.youtube.com/watch?v=xjNi8pT31ns&list=PLOCzwIItSaqT7M8jB4fnrGqKfrjZfX1Km"},
+            {nombre:"Violín Eléctrico", desc:"Amplificado para géneros modernos", img:"violin-electrico.jpg", video:"https://www.youtube.com/watch?v=Ca7Sy7fzH74"},
+            {nombre:"Violín Electroacústico", desc:"Sonido natural + salida amplificada", img:"violin-electroacustico.jpg", video:"https://www.youtube.com/watch?v=sueBX16N_r4"},
+            {nombre:"Violín Silent", desc:"Práctica sin ruido exterior", img:"violin-silent.jpg", video:"https://www.youtube.com/watch?v=8W01F3kTNt0"},
+            {nombre:"Violín Barroco", desc:"Diseño histórico para música antigua", img:"violin-barroco.jpg", video:"http://youtube.com/watch?v=6zJ9Tw-uWkg&list=PLpK7sQ4kBJHaIameOgGsqdTqCUsVnloaQ"},
+            {nombre:"Violín 5 Cuerdas", desc:"Rango musical más amplio", img:"violin-5cuerdas.jpg", video:"https://www.youtube.com/watch?v=XvyfFFnZkoI"},
+            {nombre:"Fiddle", desc:"Violín para música folk / country", img:"fiddle.jpg", video:"https://www.youtube.com/watch?v=k-DkoGqGiwI"},
+            {nombre:"Violinofón", desc:"Instrumento híbrido de la familia. <br> El siguiente link te manda a su estructura y como suena", img:"violinofon.jpg", video:"https://violin.es/2023/05/24/violinofon-violin-stroh/"}
+        ]
+    },
+    bajo: {
+        titulo: "Subtipos de Bajo",
+        lista: [
+            {nombre:"Bajo Eléctrico (Activo/Pasivo)", desc:"El más usado en bandas", img:"bajo-electrico.jpg", video:"https://www.youtube.com/watch?v=Y67ACFfvKHM"},
+            {nombre:"Bajo Acústico", desc:"Caja resonante sin amplificación obligatoria", img:"bajo-acustico.jpg", video:"https://www.youtube.com/watch?v=eDKWwwkcdMg"},
+            {nombre:"Contrabajo", desc:"El más grande, jazz y orquesta. <h5>no tengo idea de que hace este instrumento aqui, si es de la familia de los violines xd", img:"contrabajo.jpg", video:"https://www.youtube.com/watch?v=_IkLQpyF27A&list=PLFwvdJlAXK_iJzdaQqaItLYyPMEM_a3Kn"},
+            {nombre:"Bajo Sin Trastes", desc:"Sonido suave y deslizante", img:"bajo-sintrastes.jpg", video:"https://www.youtube.com/watch?v=eMw03hk-6Dk"},
+            {nombre:"Bajo Escala Corta", desc:"Más pequeño para manos reducidas", img:"bajo-escortacorta.jpg", video:"https://www.youtube.com/watch?v=7x2-etjzX9I"},
+            {nombre:"Bajo Multiescala", desc:"Longitud distinta por cada cuerda", img:"bajo-multiescala.jpg", video:"https://www.youtube.com/watch?v=QYYH-U5YlMU"},
+            {nombre:"Bajo 4 Cuerdas", desc:"Estándar para aprender", img:"bajo-4cuerdas.jpg", video:"https://www.youtube.com/watch?v=uTyCvdDF8FA"},
+            {nombre:"Bajo 5 Cuerdas", desc:"Cuerda extra grave", img:"bajo-5cuerdas.jpg", video:"https://www.youtube.com/watch?v=LKpR6-1eZak"},
+            {nombre:"Bajo 6 Cuerdas", desc:"Rango extendido para avanzados", img:"bajo-6cuerdas.jpg", video:"https://www.youtube.com/watch?v=PwHYBphYL40"}
+        ]
+    }
+};
+
+function mostrarSubtipos(grupo){
+    const panel = document.getElementById("panelSubtipos");
+    const titulo = document.getElementById("tituloSubtipo");
+    const grid = document.getElementById("gridSubtipos");
+    const data = datosSubtipos[grupo];
+
+    titulo.innerText = data.titulo;
+    grid.innerHTML = "";
+
+    data.lista.forEach(item => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta-subtipo";
+        tarjeta.innerHTML = `
+            <img src="${item.img}" alt="${item.nombre}" onerror="this.style.display='none'">
+            <h1>${item.nombre}</h1>
+            <h2>${item.desc}</h2>
+            <a href="${item.video}" target="_blank" rel="noopener noreferrer" class="btn-seleccionar">▶ Ver vídeo</a>
+        `;
+        grid.appendChild(tarjeta);
+    })
+
+    panel.style.display = "block";
+    panel.scrollIntoView({behavior:"smooth"});
+}
+
+function regresarInicio(){
+    document.getElementById("panelSubtipos").style.display = "none";
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
+</body>
+</html>

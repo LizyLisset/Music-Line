@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mia &amp; Sebastian's Theme · Music Line</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="site-header.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=library_music,piano,instant_mix,home">
+  <link rel="stylesheet" href="cancion.css">
+  <script defer src="mia_sebastians_theme.js"></script>
+  <script defer src="transcripcion.js"></script>
+  <script defer src="cancion.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <img class="site-logo" src="music_line.png" alt="Music Line">
+      <span>Music Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html">
+        <span class="material-symbols-outlined">home</span>
+        Inicio</a>
+      <a href="lista_de_canciones.html" aria-current="page">
+        <span class="material-symbols-outlined">library_music</span>
+        Canciones</a>
+      <a href="instrumentos.html">
+        <span class="material-symbols-outlined">piano</span>
+        Instrumentos</a>
+      <a href="Metronomo.html">
+        <span class="material-symbols-outlined">instant_mix</span>
+        Metrónomo</a>
+    </nav>
+  </header>
+  <main>
+    <section class="grabacion" aria-labelledby="titulo">
+      <img src="mia_sebastians_theme.jpg" alt="" width="176" height="176">
+      <div>
+        <p class="artista">Justin Hurwitz</p>
+        <h1 id="titulo">Mia &amp; Sebastian's Theme</h1>
+        <audio id="grabacion" controls preload="metadata" src="mia_sebastians_theme.mp3">
+          <a href="mia_sebastians_theme.mp3">Abrir el audio</a>
+        </audio>
+        <div class="controles">
+          <label for="velocidad">Velocidad</label>
+          <select id="velocidad">
+            <option value="0.5">0.5×</option>
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+          </select>
+        </div>
+      </div>
+    </section>
+    <section class="seguimiento" aria-labelledby="partitura">
+      <h2 id="partitura">Partituras y letra de la grabación</h2>
+      <p>Elige un instrumento en “Cómo tocarla” o usa el selector. Reproduce el MP3 para seguir sus notas. Puedes pulsar un punto del pentagrama o una palabra de la letra para ir a ese momento.</p>
+      <p class="notas">La separación de instrumentos, las notas y los tiempos de la letra se estiman a partir del audio.</p>
+      <div class="controles">
+        <label for="pista">Instrumento</label>
+        <select id="pista"></select>
+      </div>
+      <div class="controles">
+        <button type="button" id="tramo-anterior">← Tramo anterior</button>
+        <output id="tramo"></output>
+        <button type="button" id="tramo-siguiente">Tramo siguiente →</button>
+      </div>
+      <canvas id="partitura-grabacion" class="pentagrama" width="960" height="184" aria-label="Pentagrama de la pista seleccionada"></canvas>
+      <h3>Tema instrumental</h3>
+      <p>La pieza se interpreta al piano.</p>
+    </section>
+    <section aria-labelledby="practica">
+      <h2 id="practica">Cómo tocarla</h2>
+      <p class="intro">Estos son los instrumentos con pistas identificables en esta grabación. Elige uno para abrir su partitura y seguir sus notas con el audio.</p>
+      <div class="instrumentos">
+        <article class="instrumento-detectado">
+          <h3>Piano</h3>
+          <p>Practica las notas por tramos y respeta sus duraciones. Si tocas con ambas manos, empieza con cada registro por separado.</p>
+          <button type="button" class="seleccionar-pista" data-pista="piano">Ver partitura de Piano</button>
+        </article>
+      </div>
+      <p><a href="https://faber-product-media.s3.amazonaws.com/b39249b6-7dd2-4e20-a2c1-c3869ef3df54">Vista previa de la partitura para piano (Faber Music)</a></p>
+    </section>
+  </main>
+</body>
+</html>
